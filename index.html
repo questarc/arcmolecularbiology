@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARC Molecular Biology – Learn, Visualize &amp; Build Your Career</title>
+<meta name="description" content="Interactive molecular biology visualizations, core concepts, study tips, AI tools and career roadmaps for high school students.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; base-uri 'self'; form-action 'none'">
+<meta name="theme-color" content="#0b1d33">
+<meta property="og:title" content="ARC Molecular Biology">
+<meta property="og:description" content="Interactive molecular biology for high schoolers: visualizations, concepts, careers, and AI tools.">
+<meta property="og:type" content="website">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="#top">🧬 ARC Molecular Biology</a>
+    <button id="menuBtn" class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Primary">
+      <a href="#visualize">Visualize</a>
+      <a href="#concepts">Concepts</a>
+      <a href="#careers">Career Path</a>
+      <a href="#ai">AI Helps</a>
+      <a href="#tips">Tips</a>
+      <a href="#resources">Resources</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <h1>See life at the molecular level.</h1>
+      <p class="lead">Explore DNA, RNA, proteins and CRISPR with interactive visuals, learn the core concepts, and map your journey from high school to a career in molecular biology — with AI as your study partner.</p>
+      <p><a class="btn" href="#visualize">Start exploring</a> <a class="btn ghost" href="#careers">See career paths</a></p>
+    </div>
+    <canvas id="helix" width="420" height="420" role="img" aria-label="Rotating 3D DNA double helix animation"></canvas>
+  </div>
+</section>
+
+<section id="visualize" class="wrap">
+  <h2>Interactive Visualizations</h2>
+  <p class="sub">Try each lab. Everything runs in your browser — nothing is uploaded.</p>
+  <div class="tabs" role="tablist" aria-label="Visualization labs">
+    <button role="tab" aria-selected="true" aria-controls="lab-central" id="t-central">Central Dogma</button>
+    <button role="tab" aria-selected="false" aria-controls="lab-codon" id="t-codon" tabindex="-1">Codon Table</button>
+    <button role="tab" aria-selected="false" aria-controls="lab-crispr" id="t-crispr" tabindex="-1">CRISPR Finder</button>
+    <button role="tab" aria-selected="false" aria-controls="lab-ai" id="t-ai" tabindex="-1">AI Mutation Predictor</button>
+  </div>
+
+  <div id="lab-central" role="tabpanel" aria-labelledby="t-central" class="panel">
+    <h3>DNA → RNA → Protein</h3>
+    <p>Type a DNA coding strand (A, T, G, C). Watch it be transcribed to mRNA and translated into amino acids.</p>
+    <label for="dnaIn">DNA sequence</label>
+    <input id="dnaIn" type="text" value="ATGGCCATTGTAATGGGCCGCTGA" maxlength="150" autocomplete="off" spellcheck="false">
+    <div class="row">
+      <button id="randDna" class="btn small">Random gene</button>
+      <button id="playBtn" class="btn small">▶ Animate</button>
+    </div>
+    <p id="dnaMsg" class="msg" role="status"></p>
+    <div class="tracks" aria-live="polite">
+      <div><span class="tag">DNA</span><div id="outDna" class="seq"></div></div>
+      <div><span class="tag">mRNA</span><div id="outRna" class="seq"></div></div>
+      <div><span class="tag">Protein</span><div id="outProt" class="seq"></div></div>
+    </div>
+  </div>
+
+  <div id="lab-codon" role="tabpanel" aria-labelledby="t-codon" class="panel" hidden>
+    <h3>Genetic Code Explorer</h3>
+    <p>Click a codon to see which amino acid it makes. Colors group amino acids by chemistry.</p>
+    <div id="codonGrid" class="codon-grid"></div>
+    <p id="codonInfo" class="msg" role="status">Select a codon.</p>
+    <div id="legend" class="legend"></div>
+  </div>
+
+  <div id="lab-crispr" role="tabpanel" aria-labelledby="t-crispr" class="panel" hidden>
+    <h3>CRISPR-Cas9 Target Finder</h3>
+    <p>Cas9 cuts DNA where a 20-letter guide RNA matches next to an <strong>NGG</strong> "PAM" sequence. Paste DNA to find possible cut sites.</p>
+    <label for="crIn">DNA sequence</label>
+    <textarea id="crIn" rows="3" maxlength="600" spellcheck="false">ATGCCGTAGCTAGGCTAAGGCTTACGGATCCGATAGGCTAGCTAGGAAGGCCTTAGCGGATCGATCGGGTACCAGT</textarea>
+    <button id="crRun" class="btn small">Find targets</button>
+    <p id="crMsg" class="msg" role="status"></p>
+    <div id="crOut" class="seq crispr-seq"></div>
+  </div>
+
+  <div id="lab-ai" role="tabpanel" aria-labelledby="t-ai" class="panel" hidden>
+    <h3>AI-Style Mutation Impact Predictor (educational)</h3>
+    <p>Real AI tools (like AlphaFold or ESM) learn from millions of proteins. This mini-demo uses a simple scoring model — chemistry similarity (Grantham-style distance) plus position — to mimic how a model ranks mutations. It is a teaching toy, not a diagnostic.</p>
+    <label for="protIn">Protein (one-letter amino acids)</label>
+    <input id="protIn" type="text" value="MKTAYIAKQRQISFVKSHFSRQ" maxlength="60" autocomplete="off" spellcheck="false">
+    <div class="row">
+      <label for="posIn">Position</label>
+      <input id="posIn" type="number" min="1" value="5">
+      <label for="newAa">Change to</label>
+      <select id="newAa"></select>
+      <button id="aiRun" class="btn small">Predict</button>
+    </div>
+    <p id="aiMsg" class="msg" role="status"></p>
+    <canvas id="heat" width="760" height="300" role="img" aria-label="Heatmap of predicted mutation impact for every position and amino acid"></canvas>
+    <p class="small">Heatmap: rows = 20 amino acids, columns = positions. Darker red = more disruptive.</p>
+  </div>
+</section>
+
+<section id="concepts" class="wrap">
+  <h2>Core Concepts to Master</h2>
+  <p class="sub">Build these in order; each one unlocks the next.</p>
+  <div class="cards" id="conceptCards"></div>
+</section>
+
+<section id="careers" class="wrap">
+  <h2>Your Career Path</h2>
+  <p class="sub">A typical roadmap from 9th grade to professional life. Click a stage.</p>
+  <ol class="timeline" id="timeline"></ol>
+  <h3>Careers you can aim for</h3>
+  <div class="cards" id="careerCards"></div>
+</section>
+
+<section id="ai" class="wrap">
+  <h2>What AI Can Help You With</h2>
+  <div class="cards" id="aiCards"></div>
+  <p class="note"><strong>Use AI responsibly:</strong> verify facts against textbooks or papers, never submit AI text as your own work, and never paste personal or private data into AI tools. AI can be confidently wrong.</p>
+</section>
+
+<section id="tips" class="wrap">
+  <h2>Tips for High Schoolers</h2>
+  <div class="cards" id="tipCards"></div>
+  <h3>Self-check quiz</h3>
+  <div id="quiz" class="panel"></div>
+</section>
+
+<section id="resources" class="wrap">
+  <h2>Free Resources</h2>
+  <ul class="links">
+    <li><a href="https://www.khanacademy.org/science/biology" rel="noopener noreferrer" target="_blank">Khan Academy Biology</a></li>
+    <li><a href="https://www.ncbi.nlm.nih.gov/" rel="noopener noreferrer" target="_blank">NCBI – genes, sequences &amp; BLAST</a></li>
+    <li><a href="https://alphafold.ebi.ac.uk/" rel="noopener noreferrer" target="_blank">AlphaFold Protein Structure Database</a></li>
+    <li><a href="https://www.rcsb.org/" rel="noopener noreferrer" target="_blank">RCSB Protein Data Bank</a></li>
+    <li><a href="https://learn.genetics.utah.edu/" rel="noopener noreferrer" target="_blank">Learn.Genetics (University of Utah)</a></li>
+    <li><a href="https://www.ibo.org/" rel="noopener noreferrer" target="_blank">International Biology Olympiad info</a></li>
+    <li><a href="https://www.coursera.org/" rel="noopener noreferrer" target="_blank">Coursera / edX free intro courses</a></li>
+    <li><a href="https://www.bls.gov/ooh/life-physical-and-social-science/biochemists-and-biophysicists.htm" rel="noopener noreferrer" target="_blank">US BLS: Biochemists &amp; Biophysicists outlook</a></li>
+  </ul>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>© <span id="yr"></span> ARC Molecular Biology. Educational content only — not medical or career advice. Salary and timeline figures are approximate and vary by country.</p>
+  </div>
+</footer>
+<noscript><p class="wrap">This site needs JavaScript for its interactive visualizations.</p></noscript>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
